@@ -1,0 +1,48 @@
+:host {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem 1.1rem;
+  pointer-events: none;
+  animation: rise 0.3s var(--ease) both;
+}
+
+.bar {
+  pointer-events: auto;
+  width: min(640px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.7rem 0.7rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lift);
+}
+
+.bar__count {
+  font-size: 0.9rem;
+
+  strong {
+    font-size: 1.05rem;
+  }
+}
+
+.bar__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bar .btn-ghost {
+  color: var(--paper);
+  border-color: rgba(251, 246, 238, 0.3);
+
+  &:hover:not(:disabled) {
+    background: rgba(251, 246, 238, 0.12);
+  }
+}

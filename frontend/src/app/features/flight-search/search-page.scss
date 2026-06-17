@@ -1,0 +1,127 @@
+:host {
+  display: block;
+  padding-bottom: 4.5rem; /* room for the sticky compare bar */
+}
+
+.compare-hint {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+
+  &__eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  &__sub {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+}
+
+/* Loading skeletons */
+.skeletons {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sk-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sk-avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+}
+
+.sk-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sk-line {
+  height: 0.8rem;
+  width: 70%;
+  &--short {
+    width: 40%;
+  }
+}
+
+.sk-price {
+  width: 5.5rem;
+  height: 1.6rem;
+}
+
+/* Empty / error states */
+.state {
+  margin-top: 2rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+
+  &__icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+
+  &__hint,
+  p {
+    color: var(--muted);
+    margin: 0.25rem 0;
+  }
+
+  &--error {
+    border-color: var(--danger);
+    border-style: solid;
+    background: #fdf3f1;
+
+    p {
+      color: var(--danger);
+    }
+
+    .btn {
+      margin-top: 1rem;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

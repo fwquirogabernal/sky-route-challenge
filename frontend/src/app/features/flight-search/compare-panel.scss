@@ -1,0 +1,153 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 31, 58, 0.45);
+  backdrop-filter: blur(3px);
+  animation: rise 0.2s var(--ease) both;
+}
+
+.dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  animation: rise 0.3s var(--ease) both;
+}
+
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.icon-btn {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+
+  &:hover {
+    background: var(--paper);
+  }
+}
+
+.table-scroll {
+  overflow: auto;
+  padding: 0.5rem;
+}
+
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+
+  th[scope='row'] {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 0.7rem 0.85rem;
+    white-space: nowrap;
+  }
+
+  thead th {
+    position: relative;
+    text-align: center;
+    padding: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+
+    .airline {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .flight-no {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .remove {
+      position: absolute;
+      top: 0.3rem;
+      right: 0.3rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border: none;
+      border-radius: 50%;
+      background: var(--paper-2);
+      color: var(--ink-500);
+      font-size: 0.7rem;
+
+      &:hover {
+        background: var(--signal);
+        color: #fff;
+      }
+    }
+  }
+
+  td {
+    text-align: center;
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+
+    &.total {
+      font-size: 1.05rem;
+    }
+
+    &.best {
+      background: rgba(31, 122, 77, 0.08);
+      color: var(--good);
+      border-radius: 8px;
+    }
+  }
+
+  .tick {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--good);
+  }
+
+  .select {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
